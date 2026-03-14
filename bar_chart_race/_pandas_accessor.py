@@ -4,6 +4,7 @@ import pandas as pd
 
 from ._bar_chart_race import bar_chart_race as bcr
 from ._line_chart_race import line_chart_race as lcr
+from ._studio import bar_chart_race_studio as bcrs
 from ._utils import prepare_wide_data as pwd, prepare_long_data as pld
 
 
@@ -56,8 +57,41 @@ class _BCR:
                    sort, n_bars, interpolate_period, steps_per_period, compute_ranks)
 
 
+    def bar_chart_race_studio(self, filename, orientation='h', sort='desc', n_bars=None,
+                              fixed_order=False, fixed_max=False, steps_per_period=30,
+                              period_length=500, end_period_pause=0,
+                              interpolate_period=False, period_label=True,
+                              period_template=None, period_summary_func=None,
+                              perpendicular_bar_func=None, colors=None, title=None,
+                              bar_size=0.85, bar_textposition='outside',
+                              bar_texttemplate='{x:,.0f}', bar_label_font=None,
+                              tick_label_font=None, tick_template='{x:,.0f}',
+                              shared_fontdict=None, scale='linear',
+                              bar_kwargs=None, filter_column_colors=False,
+                              preset='web', easing='ease_in_out_cubic',
+                              bg_color='#ffffff', bar_edge_color='#ffffff',
+                              bar_edge_width=1.5, bar_alpha=0.92,
+                              grid_color='#e8e8e8', grid_alpha=0.6,
+                              font_family=None, title_size=28,
+                              period_label_size=48, bar_label_size=14,
+                              tick_label_size=13, custom_ffmpeg_args=None,
+                              dpi_override=None, fps_override=None,
+                              width_override=None, height_override=None):
+        return bcrs(self._df, filename, orientation, sort, n_bars, fixed_order, fixed_max,
+                    steps_per_period, period_length, end_period_pause, interpolate_period,
+                    period_label, period_template, period_summary_func,
+                    perpendicular_bar_func, colors, title, bar_size, bar_textposition,
+                    bar_texttemplate, bar_label_font, tick_label_font, tick_template,
+                    shared_fontdict, scale, bar_kwargs, filter_column_colors,
+                    preset, easing, bg_color, bar_edge_color, bar_edge_width, bar_alpha,
+                    grid_color, grid_alpha, font_family, title_size, period_label_size,
+                    bar_label_size, tick_label_size, custom_ffmpeg_args, dpi_override,
+                    fps_override, width_override, height_override)
+
+
 _BCR.bar_chart_race.__doc__ = re.sub('df : .*(?=filename :)', '',  bcr.__doc__, flags=re.S)
 _BCR.line_chart_race.__doc__ = re.sub('df : .*(?=filename :)', '',  lcr.__doc__, flags=re.S)
+_BCR.bar_chart_race_studio.__doc__ = re.sub('df : .*(?=filename :)', '',  bcrs.__doc__, flags=re.S)
 _BCR.prepare_wide_data.__doc__ = re.sub('df : .*(?=filename :)', '',  pwd.__doc__, flags=re.S)
 _BCR.prepare_long_data.__doc__ = re.sub('df : .*(?=filename :)', '',  pld.__doc__, flags=re.S)
 
